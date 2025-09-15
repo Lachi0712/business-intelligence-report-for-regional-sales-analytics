@@ -1,0 +1,121 @@
+Region,Territory,Depot_ID,Product,Current_Stock,Reorder_Level,Max_Stock_Level,Unit_Cost,Supplier,Last_Updated,Stock_Value,Stock_Status
+North,Punjab,DEP_NoPun01,Product_A,4127,85,4576,35.53,Supplier_05,2025-09-15,146632.31,High
+North,Punjab,DEP_NoPun02,Product_B,1128,96,4422,300.39,Supplier_07,2025-09-15,338839.92,Normal
+North,Punjab,DEP_NoPun02,Product_C,4256,90,6491,365.24,Supplier_10,2025-09-15,1554461.44,Normal
+North,Punjab,DEP_NoPun02,Product_D,1718,175,6473,96.45,Supplier_08,2025-09-15,165701.1,Normal
+North,Punjab,DEP_NoPun03,Product_E,2437,345,6672,484.19,Supplier_07,2025-09-15,1179971.03,Normal
+North,Punjab,DEP_NoPun03,Product_F,4041,90,5945,205.14,Supplier_06,2025-09-15,828970.74,Normal
+North,Haryana,DEP_NoHar04,Product_A,3715,266,7139,308.6,Supplier_14,2025-09-15,1146449.0,Normal
+North,Haryana,DEP_NoHar02,Product_B,4048,60,6124,219.42,Supplier_03,2025-09-15,888212.1599999999,Normal
+North,Haryana,DEP_NoHar03,Product_C,4975,325,4251,280.9,Supplier_06,2025-09-15,1397477.5,High
+North,Haryana,DEP_NoHar03,Product_D,3216,287,5505,232.27,Supplier_13,2025-09-15,746980.3200000001,Normal
+North,Haryana,DEP_NoHar05,Product_E,4039,86,5729,76.96,Supplier_16,2025-09-15,310841.44,Normal
+North,Haryana,DEP_NoHar02,Product_F,1367,147,3034,16.29,Supplier_17,2025-09-15,22268.43,Normal
+North,Delhi,DEP_NoDel03,Product_A,4125,257,6406,470.74,Supplier_12,2025-09-15,1941802.5,Normal
+North,Delhi,DEP_NoDel04,Product_B,4110,207,7819,44.9,Supplier_02,2025-09-15,184539.0,Normal
+North,Delhi,DEP_NoDel01,Product_C,3252,339,4330,105.17,Supplier_14,2025-09-15,342012.84,Normal
+North,Delhi,DEP_NoDel03,Product_D,2955,310,7002,321.14,Supplier_12,2025-09-15,948968.7,Normal
+North,Delhi,DEP_NoDel01,Product_E,3256,267,5021,128.75,Supplier_02,2025-09-15,419210.0,Normal
+North,Delhi,DEP_NoDel03,Product_F,331,407,4211,138.05,Supplier_15,2025-09-15,45694.55,Low
+North,Himachal Pradesh,DEP_NoHim02,Product_A,2183,176,7932,293.39,Supplier_06,2025-09-15,640470.37,Normal
+North,Himachal Pradesh,DEP_NoHim01,Product_B,1056,444,3756,325.75,Supplier_13,2025-09-15,343992.0,Normal
+North,Himachal Pradesh,DEP_NoHim04,Product_C,4901,91,7247,455.88,Supplier_14,2025-09-15,2234267.88,Normal
+North,Himachal Pradesh,DEP_NoHim02,Product_D,3596,179,5475,255.32,Supplier_18,2025-09-15,918130.72,Normal
+North,Himachal Pradesh,DEP_NoHim04,Product_E,4901,207,6371,378.71,Supplier_03,2025-09-15,1856057.71,Normal
+North,Himachal Pradesh,DEP_NoHim01,Product_F,4790,447,5821,408.97,Supplier_09,2025-09-15,1958966.3,High
+South,Tamil Nadu,DEP_SoTam02,Product_A,3360,407,5523,13.15,Supplier_06,2025-09-15,44184.0,Normal
+South,Tamil Nadu,DEP_SoTam04,Product_B,112,99,3572,389.13,Supplier_14,2025-09-15,43582.56,Normal
+South,Tamil Nadu,DEP_SoTam05,Product_C,3514,385,5362,369.19,Supplier_06,2025-09-15,1297333.66,Normal
+South,Tamil Nadu,DEP_SoTam02,Product_D,3169,145,4100,107.03,Supplier_06,2025-09-15,339178.07,Normal
+South,Tamil Nadu,DEP_SoTam05,Product_E,1003,280,7645,409.04,Supplier_06,2025-09-15,410267.12,Normal
+South,Tamil Nadu,DEP_SoTam02,Product_F,583,433,4496,406.5,Supplier_07,2025-09-15,236989.5,Normal
+South,Karnataka,DEP_SoKar03,Product_A,3448,275,3894,435.5,Supplier_06,2025-09-15,1501604.0,High
+South,Karnataka,DEP_SoKar01,Product_B,2501,93,6094,71.09,Supplier_03,2025-09-15,177796.09,Normal
+South,Karnataka,DEP_SoKar03,Product_C,343,349,4923,244.17,Supplier_04,2025-09-15,83750.31,Low
+South,Karnataka,DEP_SoKar01,Product_D,600,186,3059,336.01,Supplier_02,2025-09-15,201606.0,Normal
+South,Karnataka,DEP_SoKar01,Product_E,1829,317,3059,194.08,Supplier_17,2025-09-15,354972.32,Normal
+South,Karnataka,DEP_SoKar03,Product_F,4080,292,5760,306.14,Supplier_11,2025-09-15,1249051.2,Normal
+South,Andhra Pradesh,DEP_SoAnd03,Product_A,2910,211,4962,471.09,Supplier_13,2025-09-15,1370871.9,Normal
+South,Andhra Pradesh,DEP_SoAnd04,Product_B,568,232,5705,405.07,Supplier_01,2025-09-15,230079.76,Normal
+South,Andhra Pradesh,DEP_SoAnd04,Product_C,3391,421,4137,22.58,Supplier_04,2025-09-15,76568.78,High
+South,Andhra Pradesh,DEP_SoAnd05,Product_D,2389,408,5036,190.53,Supplier_20,2025-09-15,455176.17,Normal
+South,Andhra Pradesh,DEP_SoAnd04,Product_E,4318,261,4539,11.53,Supplier_11,2025-09-15,49786.54,High
+South,Andhra Pradesh,DEP_SoAnd01,Product_F,3050,497,3374,485.1,Supplier_11,2025-09-15,1479555.0,High
+South,Kerala,DEP_SoKer04,Product_A,2013,360,6969,206.08,Supplier_20,2025-09-15,414839.04000000004,Normal
+South,Kerala,DEP_SoKer01,Product_B,2953,269,6900,493.57,Supplier_04,2025-09-15,1457512.21,Normal
+South,Kerala,DEP_SoKer04,Product_C,2507,360,4598,358.85,Supplier_17,2025-09-15,899636.9500000001,Normal
+South,Kerala,DEP_SoKer05,Product_D,4233,66,4047,253.98,Supplier_03,2025-09-15,1075097.3399999999,High
+South,Kerala,DEP_SoKer03,Product_E,4595,497,6824,92.35,Supplier_15,2025-09-15,424348.25,Normal
+South,Kerala,DEP_SoKer01,Product_F,4049,389,7429,128.04,Supplier_07,2025-09-15,518433.95999999996,Normal
+East,West Bengal,DEP_EaWes02,Product_A,832,104,6562,496.75,Supplier_01,2025-09-15,413296.0,Normal
+East,West Bengal,DEP_EaWes02,Product_B,2774,246,5296,117.98,Supplier_09,2025-09-15,327276.52,Normal
+East,West Bengal,DEP_EaWes04,Product_C,1108,390,4112,462.14,Supplier_16,2025-09-15,512051.12,Normal
+East,West Bengal,DEP_EaWes01,Product_D,2826,496,4833,466.57,Supplier_20,2025-09-15,1318526.82,Normal
+East,West Bengal,DEP_EaWes01,Product_E,2911,243,6126,330.42,Supplier_18,2025-09-15,961852.62,Normal
+East,West Bengal,DEP_EaWes04,Product_F,2011,164,5122,66.69,Supplier_03,2025-09-15,134113.59,Normal
+East,Odisha,DEP_EaOdi01,Product_A,830,224,7851,469.23,Supplier_04,2025-09-15,389460.9,Normal
+East,Odisha,DEP_EaOdi05,Product_B,3112,115,5567,477.49,Supplier_19,2025-09-15,1485948.8800000001,Normal
+East,Odisha,DEP_EaOdi01,Product_C,2646,81,7833,272.45,Supplier_13,2025-09-15,720902.7,Normal
+East,Odisha,DEP_EaOdi04,Product_D,2718,444,5990,400.78,Supplier_05,2025-09-15,1089320.04,Normal
+East,Odisha,DEP_EaOdi05,Product_E,4939,163,3873,203.7,Supplier_18,2025-09-15,1006074.2999999999,High
+East,Odisha,DEP_EaOdi04,Product_F,2688,124,5431,420.24,Supplier_16,2025-09-15,1129605.12,Normal
+East,Bihar,DEP_EaBih04,Product_A,1307,357,5321,81.48,Supplier_02,2025-09-15,106494.36,Normal
+East,Bihar,DEP_EaBih05,Product_B,2722,208,7115,495.26,Supplier_04,2025-09-15,1348097.72,Normal
+East,Bihar,DEP_EaBih03,Product_C,4801,294,4767,252.56,Supplier_13,2025-09-15,1212540.56,High
+East,Bihar,DEP_EaBih01,Product_D,2829,128,4725,425.55,Supplier_08,2025-09-15,1203880.95,Normal
+East,Bihar,DEP_EaBih01,Product_E,1566,488,6993,366.42,Supplier_10,2025-09-15,573813.72,Normal
+East,Bihar,DEP_EaBih02,Product_F,276,330,6213,175.33,Supplier_16,2025-09-15,48391.08,Low
+East,Jharkhand,DEP_EaJha03,Product_A,3306,250,3588,268.64,Supplier_10,2025-09-15,888123.84,High
+East,Jharkhand,DEP_EaJha03,Product_B,1698,408,7489,202.95,Supplier_05,2025-09-15,344609.1,Normal
+East,Jharkhand,DEP_EaJha03,Product_C,4854,493,3443,426.41,Supplier_10,2025-09-15,2069794.1400000001,High
+East,Jharkhand,DEP_EaJha04,Product_D,1440,345,4126,226.52,Supplier_16,2025-09-15,326188.8,Normal
+East,Jharkhand,DEP_EaJha03,Product_E,1286,157,4786,404.14,Supplier_07,2025-09-15,519724.04,Normal
+East,Jharkhand,DEP_EaJha01,Product_F,3067,421,7715,59.95,Supplier_05,2025-09-15,183866.65,Normal
+West,Maharashtra,DEP_WeMah04,Product_A,3598,397,4378,463.73,Supplier_04,2025-09-15,1668500.54,High
+West,Maharashtra,DEP_WeMah03,Product_B,3981,141,3429,67.5,Supplier_17,2025-09-15,268717.5,High
+West,Maharashtra,DEP_WeMah03,Product_C,4961,272,4217,317.22,Supplier_13,2025-09-15,1573728.4200000002,High
+West,Maharashtra,DEP_WeMah02,Product_D,378,110,4973,204.36,Supplier_10,2025-09-15,77248.08,Normal
+West,Maharashtra,DEP_WeMah05,Product_E,1513,384,6075,390.17,Supplier_03,2025-09-15,590327.2100000001,Normal
+West,Maharashtra,DEP_WeMah04,Product_F,3230,190,6646,189.99,Supplier_04,2025-09-15,613667.7000000001,Normal
+West,Gujarat,DEP_WeGuj01,Product_A,776,112,7007,324.29,Supplier_17,2025-09-15,251649.04,Normal
+West,Gujarat,DEP_WeGuj02,Product_B,288,350,7693,493.8,Supplier_16,2025-09-15,142214.4,Low
+West,Gujarat,DEP_WeGuj03,Product_C,874,456,7856,98.74,Supplier_16,2025-09-15,86298.76,Normal
+West,Gujarat,DEP_WeGuj04,Product_D,2544,342,4025,58.73,Supplier_03,2025-09-15,149409.12,Normal
+West,Gujarat,DEP_WeGuj05,Product_E,1614,257,3161,202.96,Supplier_18,2025-09-15,327577.44,Normal
+West,Gujarat,DEP_WeGuj05,Product_F,4102,82,7250,420.2,Supplier_18,2025-09-15,1723660.4,Normal
+West,Rajasthan,DEP_WeRaj01,Product_A,1799,387,3961,98.53,Supplier_20,2025-09-15,177255.47,Normal
+West,Rajasthan,DEP_WeRaj02,Product_B,143,334,6663,402.25,Supplier_04,2025-09-15,57521.75,Low
+West,Rajasthan,DEP_WeRaj01,Product_C,1155,344,4689,329.79,Supplier_03,2025-09-15,380907.45,Normal
+West,Rajasthan,DEP_WeRaj05,Product_D,2203,485,3286,51.46,Supplier_04,2025-09-15,113366.38,Normal
+West,Rajasthan,DEP_WeRaj05,Product_E,2545,236,7459,94.09,Supplier_01,2025-09-15,239459.05000000002,Normal
+West,Rajasthan,DEP_WeRaj02,Product_F,2562,73,7255,453.26,Supplier_10,2025-09-15,1161252.1199999999,Normal
+West,Goa,DEP_WeGoa05,Product_A,3744,121,7727,250.32,Supplier_11,2025-09-15,937198.08,Normal
+West,Goa,DEP_WeGoa05,Product_B,2984,360,7409,260.19,Supplier_04,2025-09-15,776406.96,Normal
+West,Goa,DEP_WeGoa01,Product_C,2042,68,4540,79.42,Supplier_07,2025-09-15,162175.64,Normal
+West,Goa,DEP_WeGoa02,Product_D,4622,160,7847,185.94,Supplier_05,2025-09-15,859414.6799999999,Normal
+West,Goa,DEP_WeGoa05,Product_E,3557,88,7504,134.93,Supplier_13,2025-09-15,479946.01,Normal
+West,Goa,DEP_WeGoa02,Product_F,3377,283,3682,472.92,Supplier_14,2025-09-15,1597050.84,High
+Central,Madhya Pradesh,DEP_CeMad02,Product_A,4490,154,3578,318.49,Supplier_09,2025-09-15,1430020.1,High
+Central,Madhya Pradesh,DEP_CeMad02,Product_B,3148,338,7189,306.42,Supplier_14,2025-09-15,964610.16,Normal
+Central,Madhya Pradesh,DEP_CeMad02,Product_C,2691,453,6552,195.68,Supplier_20,2025-09-15,526574.88,Normal
+Central,Madhya Pradesh,DEP_CeMad02,Product_D,735,188,4020,270.42,Supplier_18,2025-09-15,198758.7,Normal
+Central,Madhya Pradesh,DEP_CeMad04,Product_E,640,218,3728,187.78,Supplier_11,2025-09-15,120179.2,Normal
+Central,Madhya Pradesh,DEP_CeMad03,Product_F,1298,494,4849,144.09,Supplier_04,2025-09-15,187028.82,Normal
+Central,Chhattisgarh,DEP_CeChh04,Product_A,1920,243,3860,393.54,Supplier_04,2025-09-15,755596.8,Normal
+Central,Chhattisgarh,DEP_CeChh02,Product_B,4412,422,5511,298.53,Supplier_16,2025-09-15,1317114.3599999999,High
+Central,Chhattisgarh,DEP_CeChh01,Product_C,4433,228,7687,434.05,Supplier_18,2025-09-15,1924143.6500000001,Normal
+Central,Chhattisgarh,DEP_CeChh03,Product_D,911,74,4398,165.82,Supplier_13,2025-09-15,151062.02,Normal
+Central,Chhattisgarh,DEP_CeChh02,Product_E,2927,462,7355,280.32,Supplier_13,2025-09-15,820496.64,Normal
+Central,Chhattisgarh,DEP_CeChh04,Product_F,4952,115,5122,14.65,Supplier_17,2025-09-15,72546.8,High
+Central,Uttar Pradesh,DEP_CeUtt02,Product_A,1135,123,6103,288.1,Supplier_09,2025-09-15,326993.5,Normal
+Central,Uttar Pradesh,DEP_CeUtt01,Product_B,3132,412,5040,342.33,Supplier_14,2025-09-15,1072177.56,Normal
+Central,Uttar Pradesh,DEP_CeUtt04,Product_C,1599,274,5899,401.25,Supplier_17,2025-09-15,641598.75,Normal
+Central,Uttar Pradesh,DEP_CeUtt03,Product_D,2359,269,7264,471.42,Supplier_08,2025-09-15,1112079.78,Normal
+Central,Uttar Pradesh,DEP_CeUtt03,Product_E,812,206,6330,387.58,Supplier_03,2025-09-15,314714.95999999996,Normal
+Central,Uttar Pradesh,DEP_CeUtt01,Product_F,728,423,4966,472.98,Supplier_06,2025-09-15,344329.44,Normal
+Central,Uttarakhand,DEP_CeUtt05,Product_A,570,93,5341,281.54,Supplier_16,2025-09-15,160477.80000000002,Normal
+Central,Uttarakhand,DEP_CeUtt01,Product_B,3573,396,7167,466.9,Supplier_05,2025-09-15,1668233.7,Normal
+Central,Uttarakhand,DEP_CeUtt04,Product_C,4178,313,7361,351.96,Supplier_13,2025-09-15,1470488.88,Normal
+Central,Uttarakhand,DEP_CeUtt01,Product_D,1657,475,3059,359.94,Supplier_18,2025-09-15,596420.58,Normal
+Central,Uttarakhand,DEP_CeUtt03,Product_E,2100,428,7326,345.2,Supplier_02,2025-09-15,724920.0,Normal
+Central,Uttarakhand,DEP_CeUtt05,Product_F,3775,136,7288,452.86,Supplier_06,2025-09-15,1709546.5,Normal

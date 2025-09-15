@@ -1,0 +1,467 @@
+// ========================================
+// Power BI DAX Formulas for Business Intelligence Reporting
+// Purpose: Regional Sales Analysis, Territory Performance, and KPIs
+// Author: Business Intelligence Team
+// Date: September 2025
+// ========================================
+
+// BASIC MEASURES
+// ========================================
+
+// Total Sales Measure
+Total_Sales = SUM('Sales_Data'[Actual_Sales])
+
+// Total Target Measure
+Total_Target = SUM('Sales_Data'[Target_Sales])
+
+// Achievement Percentage
+Achievement_Percent = 
+DIVIDE([Total_Sales], [Total_Target], 0) * 100
+
+// Total Margin
+Total_Margin = SUM('Sales_Data'[Margin_Amount])
+
+// Margin Percentage
+Margin_Percent = 
+DIVIDE([Total_Margin], [Total_Sales], 0) * 100
+
+// Customer Count
+Total_Customers = SUM('Sales_Data'[Customer_Count])
+
+// REGIONAL ANALYSIS MEASURES
+// ========================================
+
+// Regional Sales Ranking
+Regional_Rank = 
+RANKX(
+    ALL('Sales_Data'[Region]),
+    [Total_Sales],
+    ,
+    DESC
+)
+
+// Best Performing Region
+Best_Region = 
+TOPN(
+    1,
+    VALUES('Sales_Data'[Region]),
+    [Total_Sales],
+    DESC
+)
+
+// Regional Achievement vs Company Average
+Regional_vs_Avg = 
+VAR CompanyAvg = 
+    CALCULATE(
+        [Achievement_Percent],
+        ALL('Sales_Data'[Region])
+    )
+VAR RegionalAchievement = [Achievement_Percent]
+RETURN
+    RegionalAchievement - CompanyAvg
+
+// Regional Growth Analysis
+Regional_Growth_MoM = 
+VAR CurrentMonth = [Total_Sales]
+VAR PreviousMonth = 
+    CALCULATE(
+        [Total_Sales],
+        DATEADD('Date_Table'[Date], -1, MONTH)
+    )
+RETURN
+    DIVIDE(CurrentMonth - PreviousMonth, PreviousMonth, 0) * 100
+
+// TERRITORY PERFORMANCE MEASURES
+// ========================================
+
+// Territory Sales per Rep
+Sales_per_Rep = 
+DIVIDE(
+    [Total_Sales],
+    DISTINCTCOUNT('Sales_Data'[Sales_Rep]),
+    0
+)
+
+// Territory Market Share
+Territory_Market_Share = 
+DIVIDE(
+    [Total_Sales],
+    CALCULATE(
+        [Total_Sales],
+        ALL('Sales_Data'[Territory])
+    ),
+    0
+) * 100
+
+// Top Territory in Region
+Top_Territory_in_Region = 
+CALCULATE(
+    TOPN(
+        1,
+        VALUES('Sales_Data'[Territory]),
+        [Total_Sales],
+        DESC
+    )
+)
+
+// Territory Performance Status
+Territory_Status = 
+SWITCH(
+    TRUE(),
+    [Achievement_Percent] >= 110, "Excellent",
+    [Achievement_Percent] >= 100, "Good",
+    [Achievement_Percent] >= 90, "Average",
+    "Below Target"
+)
+
+// DEPOT WISE ANALYSIS MEASURES
+// ========================================
+
+// Depot Sales Rank
+Depot_Rank = 
+RANKX(
+    ALL('Sales_Data'[Depot_ID]),
+    [Total_Sales],
+    ,
+    DESC
+)
+
+// Top 10 Depots Flag
+Top_10_Depots = 
+IF([Depot_Rank] <= 10, "Top 10", "Others")
+
+// Depot Efficiency Score
+Depot_Efficiency = 
+DIVIDE(
+    [Total_Sales],
+    [Total_Target],
+    0
+) * 100
+
+// Depot YTD Performance
+Depot_YTD_Sales = 
+CALCULATE(
+    [Total_Sales],
+    DATESYTD('Date_Table'[Date])
+)
+
+// TIME INTELLIGENCE MEASURES
+// ========================================
+
+// Year-to-Date Sales
+YTD_Sales = 
+TOTALYTD([Total_Sales], 'Date_Table'[Date])
+
+// Previous Year Same Period
+PYSP_Sales = 
+CALCULATE(
+    [Total_Sales],
+    SAMEPERIODLASTYEAR('Date_Table'[Date])
+)
+
+// Year-over-Year Growth
+YoY_Growth = 
+DIVIDE(
+    [Total_Sales] - [PYSP_Sales],
+    [PYSP_Sales],
+    0
+) * 100
+
+// Quarter-to-Date Sales
+QTD_Sales = 
+TOTALQTD([Total_Sales], 'Date_Table'[Date])
+
+// Month-to-Date Sales
+MTD_Sales = 
+TOTALMTD([Total_Sales], 'Date_Table'[Date])
+
+// Rolling 12 Months Sales
+Rolling_12M_Sales = 
+CALCULATE(
+    [Total_Sales],
+    DATESINPERIOD(
+        'Date_Table'[Date],
+        LASTDATE('Date_Table'[Date]),
+        -12,
+        MONTH
+    )
+)
+
+// Previous Month Sales
+Previous_Month_Sales = 
+CALCULATE(
+    [Total_Sales],
+    DATEADD('Date_Table'[Date], -1, MONTH)
+)
+
+// PRODUCT ANALYSIS MEASURES
+// ========================================
+
+// Product Sales Mix
+Product_Sales_Mix = 
+DIVIDE(
+    [Total_Sales],
+    CALCULATE(
+        [Total_Sales],
+        ALL('Sales_Data'[Product])
+    ),
+    0
+) * 100
+
+// Top Product by Region
+Top_Product_Region = 
+CALCULATE(
+    TOPN(
+        1,
+        VALUES('Sales_Data'[Product]),
+        [Total_Sales],
+        DESC
+    )
+)
+
+// Product Performance vs Target
+Product_Achievement = 
+DIVIDE(
+    SUM('Sales_Data'[Actual_Sales]),
+    SUM('Sales_Data'[Target_Sales]),
+    0
+) * 100
+
+// ALLOWANCE ANALYSIS MEASURES
+// ========================================
+
+// Total Allowances
+Total_Allowances = SUM('Allowance_Data'[Total_Allowance])
+
+// Allowance per Territory
+Allowance_per_Territory = 
+DIVIDE(
+    [Total_Allowances],
+    DISTINCTCOUNT('Allowance_Data'[Territory]),
+    0
+)
+
+// Allowance as % of Sales
+Allowance_Percent_of_Sales = 
+DIVIDE(
+    [Total_Allowances],
+    [Total_Sales],
+    0
+) * 100
+
+// Allowance Budget Variance
+Allowance_Budget_Variance = 
+VAR Budget = [Total_Sales] * 0.08  // Assuming 8% budget
+VAR Actual = [Total_Allowances]
+RETURN
+    Actual - Budget
+
+// INVENTORY ANALYSIS MEASURES
+// ========================================
+
+// Total Stock Value
+Total_Stock_Value = SUM('Inventory_Data'[Stock_Value])
+
+// Low Stock Items Count
+Low_Stock_Count = 
+COUNTROWS(
+    FILTER(
+        'Inventory_Data',
+        'Inventory_Data'[Stock_Status] = "Low"
+    )
+)
+
+// Overstock Items Count
+Overstock_Count = 
+COUNTROWS(
+    FILTER(
+        'Inventory_Data',
+        'Inventory_Data'[Stock_Status] = "High"
+    )
+)
+
+// Inventory Turnover Ratio
+Inventory_Turnover = 
+DIVIDE(
+    [Total_Sales],
+    [Total_Stock_Value],
+    0
+)
+
+// Stock Health Score
+Stock_Health_Score = 
+VAR TotalItems = COUNTROWS('Inventory_Data')
+VAR NormalStock = 
+    COUNTROWS(
+        FILTER(
+            'Inventory_Data',
+            'Inventory_Data'[Stock_Status] = "Normal"
+        )
+    )
+RETURN
+    DIVIDE(NormalStock, TotalItems, 0) * 100
+
+// COMPETITOR ANALYSIS MEASURES
+// ========================================
+
+// Active Competitor Schemes
+Active_Schemes = 
+COUNTROWS(
+    FILTER(
+        'Competitor_Data',
+        'Competitor_Data'[Month] = FORMAT(TODAY(), "yyyy-mm")
+    )
+)
+
+// Average Competitor Discount
+Avg_Competitor_Discount = 
+AVERAGE('Competitor_Data'[Discount_Percent])
+
+// Market Threat Level
+Market_Threat_Level = 
+SWITCH(
+    TRUE(),
+    [Avg_Competitor_Discount] >= 20, "HIGH",
+    [Avg_Competitor_Discount] >= 15, "MEDIUM",
+    "LOW"
+)
+
+// Our Response Rate
+Response_Rate = 
+VAR TotalSchemes = COUNTROWS('Competitor_Data')
+VAR ResponsedSchemes = 
+    COUNTROWS(
+        FILTER(
+            'Competitor_Data',
+            'Competitor_Data'[Our_Response] <> "No_Action"
+        )
+    )
+RETURN
+    DIVIDE(ResponsedSchemes, TotalSchemes, 0) * 100
+
+// ADVANCED ANALYTICS MEASURES
+// ========================================
+
+// Sales Forecast (Simple Linear Trend)
+Sales_Forecast = 
+VAR Slope = 
+    CALCULATE(
+        DIVIDE(
+            SUMX(
+                VALUES('Date_Table'[MonthNumber]),
+                ('Date_Table'[MonthNumber] - AVERAGE('Date_Table'[MonthNumber])) *
+                ([Total_Sales] - AVERAGE([Total_Sales]))
+            ),
+            SUMX(
+                VALUES('Date_Table'[MonthNumber]),
+                POWER('Date_Table'[MonthNumber] - AVERAGE('Date_Table'[MonthNumber]), 2)
+            )
+        )
+    )
+VAR Intercept = AVERAGE([Total_Sales]) - Slope * AVERAGE('Date_Table'[MonthNumber])
+VAR NextMonth = MAX('Date_Table'[MonthNumber]) + 1
+RETURN
+    Slope * NextMonth + Intercept
+
+// Customer Acquisition Rate
+Customer_Acquisition_Rate = 
+VAR CurrentCustomers = [Total_Customers]
+VAR PreviousCustomers = 
+    CALCULATE(
+        [Total_Customers],
+        DATEADD('Date_Table'[Date], -1, MONTH)
+    )
+RETURN
+    DIVIDE(CurrentCustomers - PreviousCustomers, PreviousCustomers, 0) * 100
+
+// Sales Velocity
+Sales_Velocity = 
+DIVIDE(
+    [Total_Sales],
+    COUNTROWS(
+        FILTER(
+            'Date_Table',
+            'Date_Table'[Date] >= MIN('Date_Table'[Date]) &&
+            'Date_Table'[Date] <= MAX('Date_Table'[Date])
+        )
+    ),
+    0
+)
+
+// Performance Consistency Score
+Performance_Consistency = 
+VAR AvgAchievement = AVERAGE([Achievement_Percent])
+VAR StdDev = 
+    SQRT(
+        AVERAGEX(
+            VALUES('Sales_Data'[Territory]),
+            POWER([Achievement_Percent] - AvgAchievement, 2)
+        )
+    )
+RETURN
+    100 - StdDev
+
+// CALCULATED COLUMNS
+// ========================================
+
+// Sales Performance Band (Calculated Column)
+// In Sales_Data table:
+Sales_Performance_Band = 
+SWITCH(
+    TRUE(),
+    'Sales_Data'[Actual_Sales] / 'Sales_Data'[Target_Sales] >= 1.1, "High Performer",
+    'Sales_Data'[Actual_Sales] / 'Sales_Data'[Target_Sales] >= 1.0, "Target Achiever",
+    'Sales_Data'[Actual_Sales] / 'Sales_Data'[Target_Sales] >= 0.9, "Near Target",
+    "Below Target"
+)
+
+// Month-Year Column (Calculated Column)
+// In Date_Table:
+MonthYear = FORMAT('Date_Table'[Date], "MMM-YYYY")
+
+// Fiscal Year Column (Calculated Column)
+// Assuming fiscal year starts in April
+FiscalYear = 
+IF(
+    MONTH('Date_Table'[Date]) >= 4,
+    YEAR('Date_Table'[Date]),
+    YEAR('Date_Table'[Date]) - 1
+)
+
+// Quarter Number (Calculated Column)
+Quarter = 
+SWITCH(
+    MONTH('Date_Table'[Date]),
+    1, "Q4", 2, "Q4", 3, "Q4",
+    4, "Q1", 5, "Q1", 6, "Q1",
+    7, "Q2", 8, "Q2", 9, "Q2",
+    10, "Q3", 11, "Q3", 12, "Q3"
+)
+
+// COMPLEX CONDITIONAL MEASURES
+// ========================================
+
+// Dynamic Title for Visual
+Dynamic_Title = 
+"Sales Performance - " & 
+SELECTEDVALUE('Date_Table'[MonthYear], "All Months")
+
+// Conditional Formatting Helper
+Traffic_Light_Sales = 
+SWITCH(
+    TRUE(),
+    [Achievement_Percent] >= 100, "Green",
+    [Achievement_Percent] >= 90, "Yellow",
+    "Red"
+)
+
+// Sales Target Status
+Target_Status = 
+IF(
+    [Achievement_Percent] >= 100,
+    "âœ“ Target Achieved",
+    "âš  Below Target"
+)
+
+// ========================================
+// END OF DAX FORMULAS
